@@ -233,7 +233,7 @@ describe('edge cleanliness', () => {
         // The `jsx()` import is injected by the compiler, so it is invisible to the
         // source walk above — the umbrella can come back through configuration
         // alone, with no import to grep for. Both spellings have to be pinned: the
-        // tsconfig one governs `tsgo --emitDeclarationOnly`, the vite.config one
+        // tsconfig one governs `tsc --emitDeclarationOnly`, the vite.config one
         // governs what lands in `dist/index.js`.
         const PKG = join(SRC, '..');
         const tsconfig = await readFile(join(PKG, 'tsconfig.json'), 'utf-8');

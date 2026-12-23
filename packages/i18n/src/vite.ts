@@ -75,7 +75,10 @@ export interface I18nViteOptions {
 
 const CLIENT_ID = 'virtual:sigx-i18n/catalogs';
 const SERVER_ID = 'virtual:sigx-i18n/server-catalogs';
-const RESOLVED = (id: string) => `\0${id}`;
+// Concatenated, not a template literal: rolldown 1.5 writes `\0` inside a
+// template into dist as a raw NUL byte, which verify:bytes rejects (issue #53).
+const NUL = '\u0000';
+const RESOLVED = (id: string) => NUL + id;
 
 /** Compile a namespace glob (`*` within a segment, `**` across) to a regexp. */
 function namespaceMatcher(patterns: string[] | undefined): (namespace: string) => boolean {

@@ -1,7 +1,7 @@
 /**
  * Compile-time enforcement test: generate the Schema `.d.ts` from a fixture, then
- * run tsgo over `typecheck/consumer.ts` (which consumes the built `.d.ts`, like a
- * real consumer). tsgo exits 0 only if every `@ts-expect-error` produced a real
+ * run tsc over `typecheck/consumer.ts` (which consumes the built `.d.ts`, like a
+ * real consumer). tsc exits 0 only if every `@ts-expect-error` produced a real
  * error and nothing else did — i.e. the generated types genuinely reject unknown
  * keys / namespaces / locales.
  */
@@ -44,7 +44,7 @@ describe('generated types enforce keys/namespaces/locales at compile time', () =
             'utf-8'
         );
 
-        const check = run('pnpm exec tsgo --noEmit -p typecheck/tsconfig.json');
+        const check = run('pnpm exec tsc --noEmit -p typecheck/tsconfig.json');
         // On failure `output` shows the regression (an unused @ts-expect-error
         // means an invalid usage became valid).
         expect(check.output).toBe('');
