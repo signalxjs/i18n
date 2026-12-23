@@ -64,10 +64,10 @@
         "url": "https://github.com/signalxjs/i18n/issues"
     },
     "peerDependencies": {
-        "@sigx/reactivity": "catalog:",
-        "@sigx/runtime-core": "catalog:",
+        "@sigx/reactivity": "^1.0.0",
+        "@sigx/runtime-core": "^1.0.0",
         "@sigx/store": ">=0.14.0 <0.15.0",
-        "@sigx/vite": "catalog:",
+        "@sigx/vite": "^1.0.0",
         "vite": "^8.0.0"
     },
     "peerDependenciesMeta": {
